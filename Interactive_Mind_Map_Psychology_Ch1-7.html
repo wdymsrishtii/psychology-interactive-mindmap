@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Mind Map | CBSE Class 12 Psychology</title>
+<style>
+:root {
+  --ch1: #4f46e5; --ch2: #7c3aed; --ch3: #059669; --ch4: #dc2626;
+  --ch5: #d97706; --ch6: #0891b2; --ch7: #db2777;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .9rem; }
+.controls input, .controls button { padding: .48rem .8rem; border-radius: 8px; border: none; font-size: .88rem; }
+.controls input { min-width: 260px; background: white; color: #1e293b; }
+.controls button { background: #818cf8; color: white; cursor: pointer; font-weight: 600; }
+.controls button:hover { background: #6366f1; }
+.legend { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; padding: .7rem 1rem; background: white; border-bottom: 1px solid var(--border); }
+.legend span { padding: .22rem .65rem; border-radius: 999px; font-size: .76rem; font-weight: 600; color: white; cursor: pointer; opacity: .88; }
+.legend span:hover { opacity: 1; }
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid; }
+.ch1 { border-color: var(--ch1); } .ch2 { border-color: var(--ch2); } .ch3 { border-color: var(--ch3); }
+.ch4 { border-color: var(--ch4); } .ch5 { border-color: var(--ch5); } .ch6 { border-color: var(--ch6); } .ch7 { border-color: var(--ch7); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: #f8fafc; }
+.chapter-header:hover { background: #f1f5f9; }
+.chapter-header .icon { transition: transform .2s; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+.chapter-content { display: none; padding: .4rem 1.1rem 1.3rem; }
+.chapter.open .chapter-content { display: block; }
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: #f1f5f9; font-size: .96rem; }
+.node-title:hover { background: #e2e8f0; }
+.node-children { display: none; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid #e2e8f0; }
+.node.open > .node-children { display: block; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .15s; font-size: .72rem; }
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: #334155; font-size: .9rem; }
+.kw { background: #fef3c7; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+.def { background: #f0fdf4; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+@media (max-width: 640px) { header h1 { font-size: 1.28rem; } .controls input { min-width: 100%; } }
+</style>
+
+<!--
+PRIVATE OWNER ANALYTICS SETUP:
+To enable visit/session and engagement-time reporting, create a Google Analytics 4
+web data stream and replace the empty value below with its Measurement ID (G-...).
+The ID is not a password; never put account passwords or API secrets in this file.
+Analytics reports remain inside the Google account that owns the GA property.
+If analytics is enabled, add a brief privacy notice for visitors.
+-->
+<script>
+  const GA_MEASUREMENT_ID = "";
+  if (GA_MEASUREMENT_ID) {
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(gaScript);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID);
+  }
+</script>
+
+</head>
+<body>
+<header>
+  <h1>🧠 Interactive Mind Map</h1>
+  <div class="controls">
+    <input type="search" id="search" placeholder="🔍 Search concept, psychologist, keyword, technique…">
+    <button onclick="expandAll()">Expand All</button>
+    <button onclick="collapseAll()">Collapse All</button>
+  </div>
+</header>
+<div class="legend">
+  <span style="background:var(--ch1)" onclick="jumpTo('ch1')">Ch 1 Attributes</span>
+  <span style="background:var(--ch2)" onclick="jumpTo('ch2')">Ch 2 Self & Personality</span>
+  <span style="background:var(--ch3)" onclick="jumpTo('ch3')">Ch 3 Life Challenges</span>
+  <span style="background:var(--ch4)" onclick="jumpTo('ch4')">Ch 4 Disorders</span>
+  <span style="background:var(--ch5)" onclick="jumpTo('ch5')">Ch 5 Therapies</span>
+  <span style="background:var(--ch6)" onclick="jumpTo('ch6')">Ch 6 Attitudes</span>
+  <span style="background:var(--ch7)" onclick="jumpTo('ch7')">Ch 7 Groups</span>
+</div>
+<div class="container" id="map">
+
+<!-- ======================== CHAPTER 1 ======================== -->
+<div class="chapter ch1" id="ch1">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 1 • Variations in Psychological Attributes</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Introduction & Individual Differences</div>
+      <div class="node-children">
+        <div class="def"><strong>Individual differences</strong> refer to the distinctiveness and variations among people’s characteristics and behaviour patterns. People differ in physical attributes (height, weight, etc.) as well as psychological attributes.</div>
+        <div class="leaf"><span class="kw">Situationism</span>: The view that behaviour is influenced more by situational factors and circumstances than by personal traits alone.</div>
+        <div class="leaf">Study of individual differences has been a major concern since Galton.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Assessment of Psychological Attributes</div>
+      <div class="node-children">
+        <div class="leaf">Psychological attributes are multi-dimensional and complex. They range from simple reaction time to global concepts like happiness.</div>
+        <div class="leaf"><span class="kw">Formal assessment</span>: Standardised, objective, organised procedures.</div>
+        <div class="leaf"><span class="kw">Informal assessment</span>: Varies from person to person; open to subjective interpretation.</div>
+        <div class="leaf"><strong>Methods of assessment</strong>: Psychological tests, Interview, Case study, Observation, Self-report.</div>
+        <div class="leaf"><strong>Domains of psychological attributes</strong>: Intelligence, Aptitude, Interest, Personality, Values.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Intelligence – Meaning & Definitions</div>
+      <div class="node-children">
+        <div class="def"><strong>Intelligence</strong> is the global capacity to understand the world, think rationally, and use available resources effectively when faced with challenges.</div>
+        <div class="leaf">Alfred Binet: Ability to judge well, understand well, and reason well.</div>
+        <div class="leaf">Wechsler: Global capacity to act purposefully, think rationally, and deal effectively with the environment.</div>
+        <div class="leaf">Gardner & Sternberg: Ability to adapt, shape, or select environments.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Theories of Intelligence</div>
+      <div class="node-children">
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychometric Approaches</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">Spearman’s Two-factor Theory</span>: General factor (g) present in all tasks + Specific factors (s) for particular tasks. Used factor analysis.</div>
+            <div class="leaf"><span class="kw">Thurstone’s Primary Mental Abilities</span>: Intelligence consists of 7 relatively independent abilities – Verbal comprehension, Numerical ability, Spatial relations, Perceptual speed, Word fluency, Memory, Inductive reasoning.</div>
+            <div class="leaf"><span class="kw">Guilford’s Structure of Intellect (SOI)</span>: Classifies intellectual traits into three dimensions – Operations, Contents, and Products.</div>
+            <div class="leaf"><span class="kw">Arthur Jensen</span>: Hierarchical model – Level I (associative learning) and Level II (cognitive competence).</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Information Processing Approaches</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">PASS Model</span> (J.P. Das, Jack Naglieri & Kirby): Planning, Attention-arousal, Simultaneous processing, Successive processing.</div>
+            <div class="leaf"><span class="kw">Gardner’s Theory of Multiple Intelligences</span>: Intelligence is not a single entity. Eight intelligences – Linguistic, Logical-mathematical, Spatial, Musical, Bodily-kinesthetic, Interpersonal, Intrapersonal, Naturalistic (later Existential also mentioned).</div>
+            <div class="leaf"><span class="kw">Sternberg’s Triarchic Theory</span>: 
+              <div class="point">• Componential (Analytical) – problem-solving, analytical thinking</div>
+              <div class="point">• Experiential (Creative) – novelty and insight</div>
+              <div class="point">• Contextual (Practical) – adapting to, shaping, or selecting environments</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Measurement of Intelligence & Variations</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Mental Age (MA)</span>: Level of intellectual functioning. <span class="kw">Chronological Age (CA)</span>: Biological age.</div>
+        <div class="leaf"><span class="kw">IQ</span> (William Stern) = (MA / CA) × 100. Average IQ = 100.</div>
+        <div class="leaf">IQ scores follow a normal (bell-shaped) distribution.</div>
+        <div class="leaf">Classification: Very Superior (≥130 – Gifted), Superior (120–129), High Average (110–119), Average (90–109), Low Average (80–89), Borderline (70–79), Intellectually Disabled (≤70).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Culture, Emotional Intelligence, Aptitude & Creativity</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Culture and Intelligence</span>: Western culture emphasises technological intelligence (speed, analysis, achievement). Indian tradition emphasises integral intelligence or Buddhi (combination of cognitive and non-cognitive skills – respect, social competence, etc.).</div>
+        <div class="leaf"><span class="kw">Emotional Intelligence</span>: Ability to monitor one’s own and others’ emotions, to discriminate among them, and to use the information to guide one’s thinking and actions (Mayer & Salovey; popularised by Goleman).</div>
+        <div class="leaf">Characteristics of emotionally intelligent persons (Box 1.2): Self-aware, manage emotions, motivate oneself, recognise emotions in others, handle relationships.</div>
+        <div class="def"><strong>Aptitude</strong>: Individual’s underlying potential for acquiring skills. Aptitude tests predict future performance if proper training and environment are provided. Different from achievement (what has already been learned).</div>
+        <div class="leaf"><span class="kw">Creativity</span>: Ability to produce ideas, objects, or problem solutions that are novel and useful. Involves divergent thinking. Stages: Preparation → Incubation → Illumination → Verification.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 2 ======================== -->
+<div class="chapter ch2" id="ch2">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 2 • Self and Personality</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concept of Self</div>
+      <div class="node-children">
+        <div class="def"><strong>Self</strong> is the totality of an individual’s conscious experiences, ideas, thoughts, and feelings with regard to herself or himself. It defines existence at personal and social levels.</div>
+        <div class="leaf"><span class="kw">Personal identity</span>: Attributes that distinguish a person from others (name, qualities, beliefs, capabilities).</div>
+        <div class="leaf"><span class="kw">Social identity</span>: Aspects that link a person to a social or cultural group (nationality, religion, caste, etc.).</div>
+        <div class="leaf">Self as subject (knower/actor) and self as object (known/observed).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Cognitive and Behavioural Aspects of Self</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Self-concept</span>: The way we perceive ourselves and the ideas we hold about our competencies and attributes. Can be positive or negative; domain-specific.</div>
+        <div class="leaf"><span class="kw">Self-esteem</span>: Value judgement of a person about herself/himself. Overall sense of self-worth.</div>
+        <div class="leaf"><span class="kw">Self-efficacy</span> (Albert Bandura): Belief in one’s own capability to organise and execute the courses of action required to produce given attainments. Influences choice of activities, effort, and persistence.</div>
+        <div class="leaf"><span class="kw">Self-regulation</span>: Ability to monitor and manage one’s own behaviour, emotions, and thoughts in accordance with demands of the situation. Includes self-observation, self-judgement, and self-reaction (self-reinforcement).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Culture and Self</div>
+      <div class="node-children">
+        <div class="leaf">Indian (Eastern) view: Self has flexible boundaries; includes family, community, and society. Interdependent self.</div>
+        <div class="leaf">Western view: Self has clear boundaries; independent of others. Emphasis on personal achievement and autonomy.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concept of Personality</div>
+      <div class="node-children">
+        <div class="def"><strong>Personality</strong> refers to our characteristic ways of responding to individuals and situations. Derived from Latin word “persona” (mask). Main features: has physical and psychological components; expression is unique; main features remain relatively stable over time; dynamic and adaptive.</div>
+        <div class="leaf">Temperament: Biologically based characteristic way of reacting. Character: Value judgements about a person. Trait: Relatively enduring quality. Type: Broad categories.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Major Approaches to the Study of Personality</div>
+      <div class="node-children">
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Type Approaches</div>
+          <div class="node-children">
+            <div class="leaf">Hippocrates: Four types based on humours – Sanguine (blood – cheerful), Phlegmatic (phlegm – calm), Melancholic (black bile – sad), Choleric (yellow bile – irritable).</div>
+            <div class="leaf">Ayurvedic (Charaka Samhita): Vata, Pitta, Kapha (Tridosha).</div>
+            <div class="leaf">Sheldon: Endomorph (plump – sociable), Mesomorph (muscular – assertive), Ectomorph (thin – restrained).</div>
+            <div class="leaf">Carl Jung: Introvert and Extravert.</div>
+            <div class="leaf">Friedman & Rosenman: Type A (competitive, impatient, hostile) and Type B (relaxed, patient).</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Trait Approaches</div>
+          <div class="node-children">
+            <div class="leaf">Gordon Allport: Cardinal traits (dominant, rare), Central traits (general characteristics), Secondary traits (specific, situational).</div>
+            <div class="leaf">Raymond Cattell: 16 source traits. Developed 16 Personality Factor Questionnaire (16 PF).</div>
+            <div class="leaf">H.J. Eysenck: Three dimensions – Extraversion vs Introversion, Neuroticism vs Emotional stability, Psychoticism vs Sociability. EPQ.</div>
+            <div class="leaf"><span class="kw">Five-Factor Model (Big Five / OCEAN)</span>: Openness to experience, Conscientiousness, Extraversion, Agreeableness, Neuroticism.</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychodynamic Approach (Sigmund Freud)</div>
+          <div class="node-children">
+            <div class="leaf">Levels of consciousness: Conscious, Preconscious, Unconscious.</div>
+            <div class="leaf">Structure of personality: 
+              <div class="point">• <span class="kw">Id</span> – Pleasure principle; source of psychic energy; biological instincts</div>
+              <div class="point">• <span class="kw">Ego</span> – Reality principle; mediates between id and reality; rational</div>
+              <div class="point">• <span class="kw">Superego</span> – Morality principle; conscience and ego ideal; internalised parental/societal values</div>
+            </div>
+            <div class="leaf">Psychosexual stages: Oral, Anal, Phallic, Latency, Genital. Fixation at any stage affects personality.</div>
+            <div class="leaf">Defence mechanisms: Unconscious strategies to reduce anxiety – Repression, Projection, Displacement, Rationalisation, Reaction formation, Sublimation, Denial, etc.</div>
+          </div>
+        </div>
+        <div class="leaf"><strong>Behavioural Approach</strong>: Personality is the result of learning and conditioning (operant and classical). Behaviour is shaped by reinforcement and environment (B.F. Skinner).</div>
+        <div class="leaf"><strong>Cultural Approach</strong>: Personality is shaped by cultural context, values, and socialisation practices.</div>
+        <div class="leaf"><strong>Humanistic Approach</strong>: 
+          <div class="point">• Carl Rogers: Self-concept, ideal self, unconditional positive regard, congruence. Fully functioning person.</div>
+          <div class="point">• Abraham Maslow: Hierarchy of needs – Physiological → Safety → Belongingness → Esteem → Self-actualisation. Self-actualised people are creative, spontaneous, and accept themselves.</div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Assessment of Personality</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Self-report measures</span>: Structured questionnaires – Minnesota Multiphasic Personality Inventory (MMPI), 16 PF, Eysenck Personality Questionnaire (EPQ). Limitation: Social desirability bias.</div>
+        <div class="leaf"><span class="kw">Projective techniques</span>: Ambiguous stimuli; person projects unconscious material – Rorschach Inkblot Test, Thematic Apperception Test (TAT), Sentence Completion Test, Draw-a-Person Test. Subjective scoring.</div>
+        <div class="leaf">Behavioural analysis / Observation / Interview methods.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 3 ======================== -->
+<div class="chapter ch3" id="ch3">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 3 • Meeting Life Challenges</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature, Types and Sources of Stress</div>
+      <div class="node-children">
+        <div class="def"><strong>Stress</strong> (Hans Selye): The non-specific response of the body to any demand. Stressors are events that cause the stress response. Strain is the reaction to external stressors.</div>
+        <div class="leaf"><span class="kw">Eustress</span>: Positive, motivating stress that improves performance. <span class="kw">Distress</span>: Negative, overwhelming stress that hampers functioning.</div>
+        <div class="leaf"><strong>Lazarus’s Cognitive Appraisal Theory</strong>:
+          <div class="point">• Primary appraisal: Evaluation of the event as positive, neutral, or negative (harm, threat, or challenge).</div>
+          <div class="point">• Secondary appraisal: Assessment of one’s coping abilities and resources to meet the demand.</div>
+        </div>
+        <div class="leaf"><strong>Types of Stress</strong>: Physical and environmental (noise, heat, pollution), Psychological (frustration, conflicts, internal pressures), Social (interpersonal difficulties, loneliness).</div>
+        <div class="leaf">Sources also include major life events, daily hassles, and traumatic events.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Effects of Stress on Psychological Functioning and Health</div>
+      <div class="node-children">
+        <div class="leaf">Emotional effects: Mood swings, anxiety, depression, irritability.</div>
+        <div class="leaf">Physiological effects: Release of adrenaline and cortisol; increased heart rate, blood pressure.</div>
+        <div class="leaf">Cognitive effects: Poor concentration, memory problems, indecisiveness.</div>
+        <div class="leaf">Behavioural effects: Disrupted sleep, eating, increased substance use, withdrawal.</div>
+        <div class="leaf">Burnout: Physical, emotional, and mental exhaustion due to prolonged stress.</div>
+        <div class="leaf">Stress and immune system: Negative emotions suppress immune functioning (Psychoneuroimmunology). Leads to lifestyle diseases.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> General Adaptation Syndrome (GAS) – Hans Selye</div>
+      <div class="node-children">
+        <div class="def">GAS describes the body’s three-stage response to prolonged stress. Observed similar physiological pattern in animals and humans.</div>
+        <div class="leaf">1. <span class="kw">Alarm Reaction</span>: Activation of adrenal-pituitary-cortex system. Release of stress hormones. Body prepares for fight-or-flight.</div>
+        <div class="leaf">2. <span class="kw">Resistance</span>: Body attempts to cope. Parasympathetic system involved for cautious use of resources. If stress continues, resistance is maintained.</div>
+        <div class="leaf">3. <span class="kw">Exhaustion</span>: Resources depleted. Resistance breaks down. Increased susceptibility to stress-related diseases (hypertension, ulcers, etc.).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Coping with Stress</div>
+      <div class="node-children">
+        <div class="leaf"><strong>Endler and Parker’s Coping Strategies</strong>:
+          <div class="point">• Task-oriented: Directly dealing with the stressor (planning, seeking information).</div>
+          <div class="point">• Emotion-oriented: Managing emotional reactions (hope, positive reinterpretation).</div>
+          <div class="point">• Avoidance-oriented: Denying or minimising the seriousness of the situation.</div>
+        </div>
+        <div class="leaf"><strong>Lazarus and Folkman</strong>: Problem-focused coping (alter the problem) and Emotion-focused coping (regulate emotions).</div>
+        <div class="leaf"><strong>Stress Management Techniques</strong>: Relaxation (deep breathing, progressive muscle relaxation), Meditation and Yoga, Biofeedback, Physical exercise, Cognitive restructuring, Social support.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Promoting Positive Health and Well-being</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Hardiness</span> (Suzanne Kobasa): Personality trait of stress-resistant people. The three Cs:
+          <div class="point">• Commitment: Involvement in life activities</div>
+          <div class="point">• Control: Belief in one’s ability to influence events</div>
+          <div class="point">• Challenge: Viewing change as normal and opportunity for growth</div>
+        </div>
+        <div class="leaf"><strong>Life Skills</strong> (can be learned): Assertiveness, Time management, Rational thinking, Improving relationships, Self-care, Overcoming unhelpful habits.</div>
+        <div class="leaf">Positive health: Healthy body, good interpersonal relationships, sense of purpose, self-regard, and resilience.</div>
+        <div class="leaf">Resilience: Ability to bounce back from adversity. Built through resources “I have, I am, I can”.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 4 ======================== -->
+<div class="chapter ch4" id="ch4">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 4 • Psychological Disorders</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Concepts of Abnormality and Psychological Disorders</div>
+      <div class="node-children">
+        <div class="def">Abnormal behaviour is characterised by the <span class="kw">Four Ds</span>: Deviance (different, extreme, unusual), Distress (unpleasant and upsetting), Dysfunction (interferes with daily functioning), Danger (potentially harmful to self or others).</div>
+        <div class="leaf">No single definition of abnormality is universally accepted. Context and culture matter.</div>
+        <div class="leaf">Historical views: Supernatural (demonology), Biological (medical model), Psychological.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Classification of Psychological Disorders</div>
+      <div class="node-children">
+        <div class="leaf">Classification helps communication, understanding causes, course, and treatment.</div>
+        <div class="leaf"><span class="kw">DSM-5</span> (Diagnostic and Statistical Manual of Mental Disorders, 5th edition) – American Psychiatric Association. Uses discrete clinical criteria.</div>
+        <div class="leaf"><span class="kw">ICD-10 / ICD-11</span> (International Classification of Diseases) – World Health Organisation. Used in India and most countries. Describes clinical features and diagnostic guidelines.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Factors Underlying Abnormal Behaviour</div>
+      <div class="node-children">
+        <div class="leaf">Biological factors: Genetic vulnerability, biochemical imbalances (neurotransmitters – dopamine, serotonin, GABA, norepinephrine), brain structure/function abnormalities.</div>
+        <div class="leaf">Psychological factors: Psychodynamic (unconscious conflicts), Behavioural (faulty learning), Cognitive (maladaptive thinking), Humanistic-existential (failure to grow).</div>
+        <div class="leaf">Socio-cultural factors: Poverty, discrimination, family dysfunction, cultural norms.</div>
+        <div class="leaf"><span class="kw">Diathesis-Stress Model</span>: Disorders develop when a biological or psychological vulnerability (diathesis) interacts with environmental stress.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Major Psychological Disorders</div>
+      <div class="node-children">
+        <div class="leaf"><strong>Anxiety Disorders</strong>: Generalised Anxiety Disorder (GAD – free-floating anxiety), Panic Disorder (sudden intense fear), Phobias (Specific, Social, Agoraphobia).</div>
+        <div class="leaf"><strong>Obsessive-Compulsive and Related Disorders</strong>: Obsessions (intrusive thoughts) and Compulsions (repetitive behaviours to reduce anxiety).</div>
+        <div class="leaf"><strong>Trauma and Stressor-Related Disorders</strong>: Post-Traumatic Stress Disorder (PTSD) – re-experiencing, avoidance, hyperarousal after trauma.</div>
+        <div class="leaf"><strong>Somatic Symptom and Related Disorders</strong>: Physical symptoms without adequate medical explanation; psychological factors significant.</div>
+        <div class="leaf"><strong>Dissociative Disorders</strong>: Dissociative Amnesia (memory loss), Dissociative Identity Disorder (multiple personalities), Depersonalisation/Derealisation Disorder.</div>
+        <div class="leaf"><strong>Depressive Disorders</strong>: Major Depressive Disorder (persistent sadness, loss of interest, sleep/appetite changes), Persistent Depressive Disorder (dysthymia).</div>
+        <div class="leaf"><strong>Bipolar and Related Disorders</strong>: Alternating periods of mania (elevated mood, high energy) and depression.</div>
+        <div class="leaf"><strong>Schizophrenia Spectrum and Other Psychotic Disorders</strong>: Positive symptoms (delusions, hallucinations, disorganised speech/behaviour), Negative symptoms (flat affect, avolition, anhedonia, alogia), Disorganised symptoms.</div>
+        <div class="leaf"><strong>Neurodevelopmental Disorders</strong>: Intellectual Disability, Autism Spectrum Disorder, Attention-Deficit/Hyperactivity Disorder (ADHD).</div>
+        <div class="leaf"><strong>Disruptive, Impulse-Control, and Conduct Disorders</strong>: Oppositional Defiant Disorder, Conduct Disorder.</div>
+        <div class="leaf"><strong>Feeding and Eating Disorders</strong>: Anorexia Nervosa (restriction, fear of weight gain), Bulimia Nervosa (binge-purge).</div>
+        <div class="leaf"><strong>Substance-Related and Addictive Disorders</strong>: Dependence, withdrawal, tolerance related to alcohol, drugs, etc.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 5 ======================== -->
+<div class="chapter ch5" id="ch5">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 5 • Therapeutic Approaches</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature and Process of Psychotherapy</div>
+      <div class="node-children">
+        <div class="def">Psychotherapy is a voluntary, confidential relationship between a trained therapist and a client aimed at reducing distress, changing maladaptive behaviour, and improving personal adjustment and growth.</div>
+        <div class="leaf">Therapeutic relationship / alliance (trust, empathy, unconditional positive regard) is a major healing factor.</div>
+        <div class="leaf">Other healing factors: Techniques used, Catharsis, Non-specific factors (hope, expectation).</div>
+        <div class="leaf">Steps in formulation of a client’s problem (Box 5.1) involve clinical interview, assessment, diagnosis, and treatment planning.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Types of Psychotherapies</div>
+      <div class="node-children">
+        <div class="leaf">Broad classification: Psychodynamic, Behaviour, and Existential (Humanistic) therapies. Differ in assumed cause, method, therapist role, and duration.</div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychodynamic Therapy</div>
+          <div class="node-children">
+            <div class="leaf">Cause: Intrapsychic conflicts from unresolved childhood desires and fears.</div>
+            <div class="leaf">Methods: Free association, Dream analysis, Analysis of transference and resistance, Interpretation.</div>
+            <div class="leaf">Goal: Insight into unconscious conflicts. Therapist interprets; client gains understanding.</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Behaviour Therapy</div>
+          <div class="node-children">
+            <div class="leaf">Cause: Faulty learning of behaviours and cognitions. Focus on present behaviour.</div>
+            <div class="leaf">Behavioural analysis: Identify malfunctioning behaviour, antecedent factors, and maintaining factors.</div>
+            <div class="leaf">Techniques: Negative reinforcement / punishment, Aversive conditioning, Token economy, <span class="kw">Systematic Desensitisation</span> (Joseph Wolpe – based on reciprocal inhibition; relaxation paired with hierarchy of anxiety), Modelling (observational learning), Flooding.</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Cognitive Therapies</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">Albert Ellis – Rational Emotive Therapy (RET / REBT)</span>: ABC model – Antecedent event → Belief (rational or irrational) → Consequence. Dispute irrational beliefs (“musts”, “shoulds”).</div>
+            <div class="leaf"><span class="kw">Aaron Beck’s Cognitive Therapy</span>: Focus on negative automatic thoughts, cognitive triad (negative view of self, world, future), dysfunctional schemas. Cognitive restructuring.</div>
+            <div class="leaf"><span class="kw">Cognitive Behaviour Therapy (CBT)</span>: Integrates cognitive and behavioural techniques. Short-term, structured, bio-psychosocial approach. Effective for anxiety, depression, etc.</div>
+          </div>
+        </div>
+        <div class="node">
+          <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Humanistic-Existential Therapies</div>
+          <div class="node-children">
+            <div class="leaf"><span class="kw">Carl Rogers – Client-centred Therapy</span>: Therapist provides empathy, unconditional positive regard, and genuineness. Client is the expert; goal is self-actualisation and congruence.</div>
+            <div class="leaf"><span class="kw">Viktor Frankl – Logotherapy</span>: Focus on finding meaning in life; addresses existential anxiety.</div>
+            <div class="leaf"><span class="kw">Gestalt Therapy</span> (Fritz Perls): Emphasis on here-and-now awareness, integration of parts of self. Techniques: Empty chair, “I” language.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Biomedical, Alternative Therapies, Ethics & Rehabilitation</div>
+      <div class="node-children">
+        <div class="leaf">Biomedical therapy: Psychotropic drugs (anti-anxiety, anti-depressants, anti-psychotics, mood stabilisers), Electroconvulsive Therapy (ECT).</div>
+        <div class="leaf">Alternative therapies: Yoga, Meditation, Sudarshan Kriya – holistic approaches that reduce stress and improve well-being.</div>
+        <div class="leaf">Ethics in psychotherapy: Informed consent, Confidentiality, Competence, Beneficence, Non-maleficence.</div>
+        <div class="leaf">Rehabilitation of the mentally ill: Occupational therapy, Social skills training, Vocational training, Cognitive retraining, Family support – to help reintegration into society.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 6 ======================== -->
+<div class="chapter ch6" id="ch6">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 6 • Attitude and Social Cognition</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Social Cognition</div>
+      <div class="node-children">
+        <div class="leaf">Mental processes involved in perceiving, interpreting, and remembering information about social objects (people, groups, social issues).</div>
+        <div class="leaf">Schemas: Mental frameworks that organise social information. Prototypes: Typical examples of a category.</div>
+        <div class="leaf">Impression formation and Attribution: 
+          <div class="point">• Internal (dispositional) attribution vs External (situational) attribution</div>
+          <div class="point">• Fundamental Attribution Error: Overestimating internal factors for others’ behaviour</div>
+          <div class="point">• Actor-Observer Effect: Attributing own behaviour to external factors and others’ to internal factors</div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature and Components of Attitudes</div>
+      <div class="node-children">
+        <div class="def">An <strong>attitude</strong> is a state of mind, a set of views or thoughts regarding some topic (attitude object) which has an evaluative feature (positive, negative, or neutral). It predisposes us to respond in a certain way.</div>
+        <div class="leaf"><span class="kw">A-B-C Components</span>:
+          <div class="point">• Affective (A): Emotional component – feelings towards the object</div>
+          <div class="point">• Behavioural / Conative (B): Tendency to act in a particular way</div>
+          <div class="point">• Cognitive (C): Beliefs and thoughts about the object</div>
+        </div>
+        <div class="leaf">Features of attitudes: Valence (positivity/negativity), Extremeness, Simplicity or Complexity (multiplexity), Centrality (how important the attitude is to the person).</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Attitude Formation and Change</div>
+      <div class="node-children">
+        <div class="leaf"><strong>Processes of Attitude Formation</strong>: Association (linking with liked/disliked objects), Reward and Punishment (instrumental learning), Modelling / Observational learning, Group and Cultural norms, Exposure to information (media, books, etc.).</div>
+        <div class="leaf">Influencing factors: Family, School, Reference groups, Personal experiences, Mass media.</div>
+        <div class="leaf"><strong>Processes of Attitude Change</strong>:
+          <div class="point">• Balance Theory (Fritz Heider): P-O-X triangle. Imbalance creates tension leading to change.</div>
+          <div class="point">• Cognitive Dissonance (Leon Festinger): Discomfort arising from inconsistent cognitions. People change attitude or behaviour to reduce dissonance. (Classic $1 vs $20 experiment)</div>
+          <div class="point">• Two-step concept (S.M. Mohsin): Identification with the source followed by imitation of the attitude.</div>
+        </div>
+        <div class="leaf">Factors influencing change: Characteristics of source (credibility, attractiveness), message (rational/emotional), and target (self-esteem, intelligence).</div>
+        <div class="leaf">Attitude-behaviour consistency is higher when attitude is strong, central, accessible, and social pressure is low.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Prejudice, Stereotype and Discrimination</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Stereotype</span>: Cluster of ideas/beliefs about the characteristics of a group, assumed to apply to all members (cognitive component).</div>
+        <div class="leaf"><span class="kw">Prejudice</span>: Usually a negative attitude towards a group, based on stereotypes (affective + cognitive).</div>
+        <div class="leaf"><span class="kw">Discrimination</span>: Behavioural expression of prejudice – unfair treatment of members of a group.</div>
+        <div class="leaf">Sources of prejudice: Learning (family, media), Scapegoating, Kernel-of-truth hypothesis, Self-fulfilling prophecy, Ingroup bias / Social identity.</div>
+        <div class="leaf">Strategies to reduce prejudice: Education and information, Increasing intergroup contact under equal status and cooperative conditions, Emphasising individual identity rather than group membership, Promoting empathy.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHAPTER 7 ======================== -->
+<div class="chapter ch7" id="ch7">
+  <div class="chapter-header" onclick="toggleChapter(this)">
+    <span>Chapter 7 • Social Influence and Group Processes</span>
+    <span class="icon">▶</span>
+  </div>
+  <div class="chapter-content">
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Nature and Formation of Groups</div>
+      <div class="node-children">
+        <div class="def">A <strong>group</strong> is an organised system of two or more individuals who interact and are interdependent, who have come together to achieve particular objectives, share common motives, have role relationships, and follow certain norms.</div>
+        <div class="leaf">Differences from crowd, mob, audience, or team: Groups have structure, belongingness, and interdependence.</div>
+        <div class="leaf"><strong>Why people join groups</strong>: Security, Status, Self-esteem, Satisfaction of psychological and social needs, Goal achievement, Knowledge and information.</div>
+        <div class="leaf"><strong>Stages of Group Formation</strong> (Tuckman):
+          <div class="point">1. Forming – uncertainty, getting acquainted</div>
+          <div class="point">2. Storming – conflict, competition for roles</div>
+          <div class="point">3. Norming – development of norms, cohesion</div>
+          <div class="point">4. Performing – goal achievement, effective functioning</div>
+          <div class="point">5. Adjourning – disbanding after task completion</div>
+        </div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Group Structure</div>
+      <div class="node-children">
+        <div class="leaf">Roles: Expected behaviours associated with a position. Norms: Standards of behaviour. Status: Relative social position. Cohesiveness: Mutual attraction and “we-feeling” among members.</div>
+        <div class="leaf"><span class="kw">Groupthink</span> (Irving Janis): In highly cohesive groups, the desire for unanimity and agreement overrides the motivation to realistically appraise alternative courses of action. Leads to poor, irrational decisions. Symptoms include illusion of invulnerability, self-censorship, pressure on dissenters.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Types of Groups</div>
+      <div class="node-children">
+        <div class="leaf">Primary groups (intimate, face-to-face, long-term – family, close friends) vs Secondary groups (formal, impersonal, goal-oriented – political party, work group).</div>
+        <div class="leaf">Formal groups (explicit rules, structure) vs Informal groups (spontaneous, based on friendship).</div>
+        <div class="leaf"><span class="kw">Ingroup</span> (“we”) vs <span class="kw">Outgroup</span> (“they”). Ingroup is viewed favourably; outgroup often negatively. Tajfel’s Minimal Group Paradigm experiments show that mere categorisation into groups is sufficient to produce ingroup favouritism.</div>
+      </div>
+    </div>
+    <div class="node">
+      <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Influence of Group on Individual Behaviour</div>
+      <div class="node-children">
+        <div class="leaf"><span class="kw">Social Facilitation</span>: Tendency for people to perform better on simple or well-learned tasks when in the presence of others (due to arousal), provided individual effort is evaluated.</div>
+        <div class="leaf"><span class="kw">Social Loafing</span>: Reduction in individual effort when working on a collective task in which outputs are pooled (individual contribution cannot be identified). Classic example: tug-of-war. Causes: diffusion of responsibility, lack of evaluation, coordination loss. Can be reduced by making individual contributions identifiable, increasing task importance, and enhancing commitment and cohesiveness.</div>
+        <div class="leaf"><span class="kw">Group Polarisation</span>: Strengthening of the group’s initial tendency after discussion. Groups tend to make more extreme decisions than individuals alone. Related to “risky shift” phenomenon.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="footer">
+  Interactive Mind Map for CBSE Class 12 Psychology (NCERT Chapters 1–7) • 2026-27 Edition<br>
+  Designed for deep understanding and high scoring in board exams • All major concepts, definitions, stages, techniques, and keywords aligned with official NCERT textbook.<br>
+  Click nodes to expand • Use search for instant revision.
+  <div style="margin-top:.6rem;font-size:.75rem;">If analytics are enabled, this site measures aggregate visits and engagement to improve the resource.</div>
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+function expandAll() { document.querySelectorAll('.chapter, .node').forEach(el => el.classList.add('open')); }
+function collapseAll() { document.querySelectorAll('.chapter, .node').forEach(el => el.classList.remove('open')); }
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('open'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+document.getElementById('search').addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase().trim();
+  const chapters = document.querySelectorAll('.chapter');
+  if (!q) { chapters.forEach(c => c.style.display = ''); return; }
+  chapters.forEach(ch => {
+    const text = ch.textContent.toLowerCase();
+    if (text.includes(q)) {
+      ch.style.display = '';
+      ch.classList.add('open');
+      ch.querySelectorAll('.leaf, .node-title, .def').forEach(el => {
+        el.style.background = el.textContent.toLowerCase().includes(q) ? '#fef08a' : '';
+      });
+    } else { ch.style.display = 'none'; }
+  });
+});
+</script>
+</body>
+</html>
