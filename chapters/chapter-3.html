@@ -1,1 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3 • Meeting Life Challenges | Mind Map</title>
+<style>
+:root {
+  --ch3: #059669;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.back-home { display: inline-block; margin-top: .6rem; color: #818cf8; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.back-home:hover { text-decoration: underline; }
 
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid var(--ch3); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 15000px; padding: .4rem 1.1rem 1.3rem; }
+
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
+
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Chapter 3: Meeting Life Challenges</h1>
+  <p>Detailed NCERT Interactive Mind Map</p>
+  <a href="index.html" class="back-home">← Back to Main Hub</a>
+</header>
+
+<div class="container" id="map">
+  <div class="chapter ch3 open" id="ch3">
+    <div class="chapter-header" onclick="toggleChapter(this)">
+      <span>Chapter 3 • Full NCERT Detailed Breakdown</span>
+      <span class="icon">▶</span>
+    </div>
+    <div class="chapter-content">
+      
+      <!-- NODE 1 -->
+      <div class="node open">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 1. Nature, Types and Sources of Stress</div>
+        <div class="node-children">
+          <div class="def"><strong>Stress</strong> (Hans Selye): The non-specific response of the body to any demand made upon it. Stressors are events that cause stress; strain is the reaction.</div>
+          <div class="leaf"><span class="kw">Eustress vs Distress</span>: Eustress is good, motivating stress that improves performance. Distress is negative, overwhelming stress that hampers functioning.</div>
+          <div class="leaf"><span class="kw">Lazarus’s Cognitive Appraisal Theory</span>:
+            <div class="point">• Primary Appraisal: Evaluation of whether an event is positive, neutral, or negative (perceived as harm, threat, or challenge).</div>
+            <div class="point">• Secondary Appraisal: Assessment of one's coping abilities and resources to meet the demand.</div>
+          </div>
+          <div class="leaf"><strong>Types & Sources of Stress</strong>: Physical/environmental (noise, pollution), Psychological (frustration, conflicts, internal pressures), and Social (interpersonal friction, loneliness). Major life events, daily hassles, and traumatic events also act as major stressors.</div>
+        </div>
+      </div>
+
+      <!-- NODE 2 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 2. Effects of Stress on Psychological Functioning and Health</div>
+        <div class="node-children">
+          <div class="leaf">Emotional Effects: Mood swings, anxiety, depression, irritability, and vulnerability.</div>
+          <div class="leaf">Physiological Effects: Release of stress hormones (adrenaline, cortisol), increased heart rate, blood pressure, and suppressed immune function (Psychoneuroimmunology).</div>
+          <div class="leaf">Cognitive Effects: Poor concentration, memory issues, and poor decision-making.</div>
+          <div class="leaf">Behavioural Effects: Disrupted sleep patterns, changes in eating habits, substance use, and withdrawal.</div>
+          <div class="leaf"><span class="kw">Burnout</span>: A state of physical, emotional, and mental exhaustion resulting from prolonged chronic stress.</div>
+        </div>
+      </div>
+
+      <!-- NODE 3 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 3. General Adaptation Syndrome (GAS) – Hans Selye</div>
+        <div class="node-children">
+          <div class="def"><strong>GAS Model</strong>: Demonstrates that the body responds to prolonged stress in three consistent stages.</div>
+          <div class="leaf">1. <span class="kw">Alarm Reaction</span>: Activation of the adrenal-pituitary-cortex system; physiological arousal and fight-or-flight readiness.</div>
+          <div class="leaf">2. <span class="kw">Resistance</span>: The body attempts to cope and adapt; parasympathetic nervous system tries to conserve resources while maintaining resistance.</div>
+          <div class="leaf">3. <span class="kw">Exhaustion</span>: Continued stress depletes energy reserves entirely; resistance breaks down, leading to vulnerability to stress-related diseases (hypertension, ulcers).</div>
+        </div>
+      </div>
+
+      <!-- NODE 4 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 4. Coping with Stress</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Endler and Parker’s Coping Strategies</span>: Task-oriented (dealing directly with the problem), Emotion-oriented (regulating emotional reactions), and Avoidance-oriented (denial or distraction).</div>
+          <div class="leaf"><span class="kw">Lazarus and Folkman</span>: Problem-focused coping (altering the stressful situation) vs Emotion-focused coping (managing emotional distress).</div>
+          <div class="leaf"><strong>Stress Management Techniques</strong>: Relaxation techniques (deep breathing, progressive muscle relaxation), Meditation and Yoga, Biofeedback, Physical exercise, Cognitive restructuring, and Social support networks.</div>
+        </div>
+      </div>
+
+      <!-- NODE 5 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 5. Promoting Positive Health and Well-being</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Hardiness (Suzanne Kobasa)</span>: A stress-resistant personality trait consisting of the 3 Cs: Commitment, Control, and Challenge.</div>
+          <div class="leaf"><span class="kw">Life Skills</span>: Assertiveness, time management, rational thinking, self-care, and effective communication.</div>
+          <div class="leaf"><span class="kw">Resilience</span>: The dynamic ability to bounce back from adversity, built through personal and environmental resources ("I have, I am, I can").</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Chapter 3 Portfolio • CBSE Class 12 Psychology
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
