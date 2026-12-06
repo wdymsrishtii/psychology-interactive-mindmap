@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chapter 1 • Variations in Psychological Attributes | Mind Map</title>
+<script>
+  const savedTheme = localStorage.getItem("psychology-theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+</script>
 <style>
 :root {
   --ch1: #4f46e5;
@@ -34,13 +38,13 @@ header p { margin: 0; opacity: .92; font-size: .92rem; }
 .chapter.open .chapter-header .icon { transform: rotate(90deg); }
 
 .chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
-.chapter.open .chapter-content { max-height: 15000px; padding: .4rem 1.1rem 1.3rem; }
+.chapter.open .chapter-content { max-height: 25000px; padding: .4rem 1.1rem 1.3rem; }
 
 .node { margin: .35rem 0 .35rem 1.1rem; }
 .node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
 .node-title:hover { background: var(--node-hover); }
 .node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
-.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-children { max-height: 15000px; }
 .node.open > .node-title .arrow { transform: rotate(90deg); }
 .arrow { transition: transform .2s ease; font-size: .72rem; }
 
@@ -57,7 +61,7 @@ header p { margin: 0; opacity: .92; font-size: .92rem; }
 <header>
   <h1>🧠 Chapter 1: Variations in Psychological Attributes</h1>
   <p>Detailed NCERT Interactive Mind Map</p>
-  <a href="index.html" class="back-home">← Back to Main Hub</a>
+  <a href="../index.html" class="back-home">← Back to Main Hub</a>
 </header>
 
 <div class="container" id="map">
@@ -115,9 +119,9 @@ header p { margin: 0; opacity: .92; font-size: .92rem; }
               <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychometric / Structural Approaches</div>
               <div class="node-children">
                 <div class="leaf"><span class="kw">1. Alfred Binet’s Unifactor (One-Factor) Theory</span>: Proposed that intelligence consists of a single set of abilities that can be used for solving any type of mental problem.</div>
-                <div class="leaf"><span class="kw">2. Spearman’s Two-Factor Theory (1904)</span>: Developed using factor analysis. Consists of a General factor ($g$) present in all tasks, and Specific factors ($s$) for particular domain abilities.</div>
+                <div class="leaf"><span class="kw">2. Spearman’s Two-Factor Theory (1904)</span>: Developed using factor analysis. Consists of a General factor (g) present in all tasks, and Specific factors (s) for particular domain abilities.</div>
                 <div class="leaf"><span class="kw">3. Thurstone’s Primary Mental Abilities</span>: Proposes 7 independent abilities: Verbal Comprehension, Numerical Ability, Spatial Relations, Perceptual Speed, Word Fluency, Memory, and Inductive Reasoning.</div>
-                <div class="leaf"><span class="kw">4. Guilford’s Structure of Intellect (SOI)</span>: Classifies intellectual traits into Operations, Contents, and Products ($5 \times 6 \times 6 = 180$ factors).</div>
+                <div class="leaf"><span class="kw">4. Guilford’s Structure of Intellect (SOI)</span>: Classifies intellectual traits into Operations, Contents, and Products (180 factors).</div>
                 <div class="leaf"><span class="kw">5. Arthur Jensen’s Hierarchical Model</span>: Proposes two levels: Level I (associative learning / rote memory) and Level II (cognitive competence / higher-order thinking).</div>
               </div>
             </div>
