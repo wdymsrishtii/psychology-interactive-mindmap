@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4 • Psychological Disorders | Mind Map</title>
+<style>
+:root {
+  --ch4: #dc2626;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.back-home { display: inline-block; margin-top: .6rem; color: #818cf8; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.back-home:hover { text-decoration: underline; }
+
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid var(--ch4); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 15000px; padding: .4rem 1.1rem 1.3rem; }
+
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
+
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔴 Chapter 4: Psychological Disorders</h1>
+  <p>Detailed NCERT Interactive Mind Map</p>
+  <a href="index.html" class="back-home">← Back to Main Hub</a>
+</header>
+
+<div class="container" id="map">
+  <div class="chapter ch4 open" id="ch4">
+    <div class="chapter-header" onclick="toggleChapter(this)">
+      <span>Chapter 4 • Full NCERT Detailed Breakdown</span>
+      <span class="icon">▶</span>
+    </div>
+    <div class="chapter-content">
+      
+      <!-- NODE 1 -->
+      <div class="node open">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 1. Concepts of Abnormality and Psychological Disorders</div>
+        <div class="node-children">
+          <div class="def"><strong>Abnormal Behaviour</strong>: Characterised by the <span class="kw">Four Ds</span> – Deviance (different, extreme, unusual), Distress (unpleasant and upsetting to the person or others), Dysfunction (interferes with daily functioning), and Danger (potentially harmful to self or others).</div>
+          <div class="leaf">Historical Perspectives: Supernatural view (demonology/witchcraft), Biological/Medical model (organic pathology), and Psychological view.</div>
+        </div>
+      </div>
+
+      <!-- NODE 2 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 2. Classification of Psychological Disorders</div>
+        <div class="node-children">
+          <div class="leaf">Classification helps clinicians communicate, study causes, and determine appropriate treatment plans.</div>
+          <div class="leaf"><span class="kw">DSM-5</span> (Diagnostic and Statistical Manual of Mental Disorders, 5th Edition): Published by the American Psychiatric Association (APA); uses specific diagnostic criteria.</div>
+          <div class="leaf"><span class="kw">ICD-10 / ICD-11</span>: International Classification of Diseases, published by the World Health Organisation (WHO); widely used internationally and in India.</div>
+        </div>
+      </div>
+
+      <!-- NODE 3 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 3. Factors Underlying Abnormal Behaviour</div>
+        <div class="node-children">
+          <div class="leaf">Biological Factors: Genetic vulnerabilities, neurotransmitter imbalances (serotonin, dopamine, GABA), and brain structure abnormalities.</div>
+          <div class="leaf">Psychological Factors: Unconscious intrapsychic conflicts (psychodynamic), faulty learned habits (behavioural), and maladaptive thought patterns (cognitive).</div>
+          <div class="leaf">Socio-Cultural Factors: Poverty, discrimination, family dysfunction, and societal stressors.</div>
+          <div class="def"><strong>Diathesis-Stress Model</strong>: Proposes that psychological disorders develop when a biological or psychological vulnerability (diathesis) interacts with stressful environmental conditions.</div>
+        </div>
+      </div>
+
+      <!-- NODE 4 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 4. Major Psychological Disorders</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Anxiety Disorders</span>: Generalised Anxiety Disorder (GAD – persistent, free-floating anxiety), Panic Disorder (recurrent panic attacks), and Phobias (irrational fears like specific phobias or social anxiety).</div>
+          <div class="leaf"><span class="kw">Obsessive-Compulsive and Related Disorders</span>: Obsessions (intrusive, repetitive thoughts) and Compulsions (repetitive, ritualistic behaviours).</div>
+          <div class="leaf"><span class="kw">Trauma- and Stressor-Related Disorders</span>: Post-Traumatic Stress Disorder (PTSD) – severe anxiety, re-experiencing, and hyperarousal following a traumatic event.</div>
+          <div class="leaf"><span class="kw">Somatic Symptom Disorders</span>: Physical symptoms without adequate medical cause, heavily influenced by psychological factors.</div>
+          <div class="leaf"><span class="kw">Dissociative Disorders</span>: Disruption in consciousness, memory, or identity (e.g., Dissociative Amnesia, Dissociative Identity Disorder / Multiple Personality).</div>
+          <div class="leaf"><span class="kw">Depressive & Bipolar Disorders</span>: Major Depressive Disorder (prolonged sadness and loss of interest) and Bipolar Disorder (alternating episodes of mania and depression).</div>
+          <div class="leaf"><span class="kw">Schizophrenia Spectrum Disorders</span>: Characterised by positive symptoms (delusions, hallucinations) and negative symptoms (flat affect, avolition).</div>
+          <div class="leaf"><span class="kw">Neurodevelopmental Disorders</span>: Intellectual Disability, Autism Spectrum Disorder, and ADHD.</div>
+          <div class="leaf"><span class="kw">Eating Disorders</span>: Anorexia Nervosa (severe weight restriction) and Bulimia Nervosa (binge-eating followed by purging).</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Chapter 4 Portfolio • CBSE Class 12 Psychology
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
