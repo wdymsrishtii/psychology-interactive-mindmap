@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 • Variations in Psychological Attributes | Mind Map</title>
+<style>
+:root {
+  --ch1: #4f46e5;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.back-home { display: inline-block; margin-top: .6rem; color: #818cf8; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.back-home:hover { text-decoration: underline; }
+
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid var(--ch1); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 15000px; padding: .4rem 1.1rem 1.3rem; }
+
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
+
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Chapter 1: Variations in Psychological Attributes</h1>
+  <p>Detailed NCERT Interactive Mind Map</p>
+  <a href="index.html" class="back-home">← Back to Main Hub</a>
+</header>
+
+<div class="container" id="map">
+  <div class="chapter ch1 open" id="ch1">
+    <div class="chapter-header" onclick="toggleChapter(this)">
+      <span>Chapter 1 • Full NCERT Detailed Breakdown</span>
+      <span class="icon">▶</span>
+    </div>
+    <div class="chapter-content">
+      
+      <!-- NODE 1 -->
+      <div class="node open">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 1. Introduction & Individual Differences</div>
+        <div class="node-children">
+          <div class="def"><strong>Individual differences</strong> refer to the distinctiveness and variations among people’s characteristics and behaviour patterns.</div>
+          <div class="leaf"><span class="kw">Sir Francis Galton</span>: Pioneered the study of individual differences and intelligence testing in the 19th century.</div>
+          <div class="leaf"><span class="kw">Situationism</span>: The view that behaviour is influenced more by situational factors and circumstances than by internal personal traits alone.</div>
+        </div>
+      </div>
+
+      <!-- NODE 2 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 2. Assessment of Psychological Attributes</div>
+        <div class="node-children">
+          <div class="leaf">Assessment refers to the measurement of psychological attributes using systematic, standardized procedures.</div>
+          <div class="leaf"><span class="kw">Formal vs Informal Assessment</span>: Formal assessment is objective, standardized, and structured. Informal assessment is subjective and varies across observers.</div>
+          <div class="leaf"><strong>Domains of Psychological Attributes</strong>:
+            <div class="point">• Intelligence: Global capacity to understand, think rationally, and use resources.</div>
+            <div class="point">• Aptitude: Underlying potential for acquiring specific skills.</div>
+            <div class="point">• Interest: Preference for specific activities.</div>
+            <div class="point">• Personality: Relatively enduring characteristic ways of responding.</div>
+            <div class="point">• Values: Enduring beliefs about ideal modes of behaviour.</div>
+          </div>
+          <div class="leaf"><strong>Methods of Assessment</strong>: Psychological Tests, Interview, Case Study, Observation, Self-Report.</div>
+        </div>
+      </div>
+
+      <!-- NODE 3 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 3. Intelligence: Meaning & Definitions</div>
+        <div class="node-children">
+          <div class="def"><strong>Intelligence</strong> is the global capacity to understand the world, think rationally, and use available resources effectively when faced with challenges.</div>
+          <div class="leaf"><span class="kw">Alfred Binet</span>: Defined intelligence as the ability to judge well, understand well, and reason well.</div>
+          <div class="leaf"><span class="kw">Wechsler</span>: Global capacity to act purposefully, think rationally, and deal effectively with the environment.</div>
+        </div>
+      </div>
+
+      <!-- NODE 4 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 4. Theories of Intelligence (Detailed NCERT)</div>
+        <div class="node-children">
+          
+            <!-- Sub-node: Psychometric -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychometric / Structural Approaches</div>
+              <div class="node-children">
+                <div class="leaf"><span class="kw">1. Alfred Binet’s Unifactor (One-Factor) Theory</span>: Proposed that intelligence consists of a single set of abilities that can be used for solving any type of mental problem.</div>
+                <div class="leaf"><span class="kw">2. Spearman’s Two-Factor Theory (1904)</span>: Developed using factor analysis. Consists of a General factor ($g$) present in all tasks, and Specific factors ($s$) for particular domain abilities.</div>
+                <div class="leaf"><span class="kw">3. Thurstone’s Primary Mental Abilities</span>: Proposes 7 independent abilities: Verbal Comprehension, Numerical Ability, Spatial Relations, Perceptual Speed, Word Fluency, Memory, and Inductive Reasoning.</div>
+                <div class="leaf"><span class="kw">4. Guilford’s Structure of Intellect (SOI)</span>: Classifies intellectual traits into Operations, Contents, and Products ($5 \times 6 \times 6 = 180$ factors).</div>
+                <div class="leaf"><span class="kw">5. Arthur Jensen’s Hierarchical Model</span>: Proposes two levels: Level I (associative learning / rote memory) and Level II (cognitive competence / higher-order thinking).</div>
+              </div>
+            </div>
+
+            <!-- Sub-node: Information Processing -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Information Processing Approaches</div>
+              <div class="node-children">
+                <div class="leaf"><span class="kw">PASS Model (J.P. Das, Naglieri, Kirby)</span>: Planning, Attention-Arousal, Simultaneous processing, and Successive processing.</div>
+                <div class="leaf"><span class="kw">Gardner’s Theory of Multiple Intelligences</span>: 8 independent intelligences – Linguistic, Logical-Mathematical, Spatial, Musical, Bodily-Kinesthetic, Interpersonal, Intrapersonal, Naturalistic.</div>
+                <div class="leaf"><span class="kw">Sternberg’s Triarchic Theory</span>: Componential (Analytical), Experiential (Creative), and Contextual (Practical) intelligence.</div>
+              </div>
+            </div>
+
+        </div>
+      </div>
+
+      <!-- NODE 5 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 5. Measurement of Intelligence & Variations</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Mental Age (MA)</span> vs <span class="kw">Chronological Age (CA)</span>.</div>
+          <div class="leaf"><span class="kw">IQ Formula</span> (William Stern & Terman): $\text{IQ} = (\text{MA} / \text{CA}) \times 100$. Average IQ = 100.</div>
+          <div class="leaf">IQ scores follow a normal bell-shaped distribution. Classifications include Gifted ($\ge 130$) and Intellectually Disabled ($\le 70$).</div>
+        </div>
+      </div>
+
+      <!-- NODE 6 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 6. Culture, Emotional Intelligence, Aptitude & Creativity</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Culture and Intelligence</span>: Western technological intelligence vs Indian integral intelligence ("Buddhi" combining cognitive and moral/social competence).</div>
+          <div class="leaf"><span class="kw">Emotional Intelligence (Goleman)</span>: Ability to monitor own and others' emotions, manage feelings, empathize, and handle relationships.</div>
+          <div class="def"><strong>Aptitude</strong>: Underlying potential for acquiring specific skills. Predicts future performance with training.</div>
+          <div class="leaf"><span class="kw">Creativity</span>: Ability to produce novel and useful ideas via divergent thinking. Stages: Preparation → Incubation → Illumination → Verification.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Chapter 1 Portfolio • CBSE Class 12 Psychology
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
