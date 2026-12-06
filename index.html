@@ -84,14 +84,72 @@ header p { margin: 0; opacity: .9; font-size: .92rem; }
   box-shadow: 0 8px 20px rgba(0,0,0,.1);
 }
 
-.chapter-card[href*="chapter1"] { border-left-color: var(--ch1); }
-.chapter-card[href*="chapter2"] { border-left-color: var(--ch2); }
-.chapter-card[href*="chapter3"] { border-left-color: var(--ch3); }
-.chapter-card[href*="chapter4"] { border-left-color: var(--ch4); }
-.chapter-card[href*="chapter5"] { border-left-color: var(--ch5); }
-.chapter-card[href*="chapter6"] { border-left-color: var(--ch6); }
-.chapter-card[href*="chapter7"] { border-left-color: var(--ch7); }
+<div class="chapter-grid" id="chapterGrid">
+  <a class="chapter-card" href="chapters/chapter-1.html">
+    <span class="chapter-number" style="color: var(--ch1);">01</span>
+    <div class="chapter-info">
+      <h3>Variations in Psychological Attributes</h3>
+      <p>Chapter One</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
 
+  <a class="chapter-card" href="chapters/chapter-2.html">
+    <span class="chapter-number" style="color: var(--ch2);">02</span>
+    <div class="chapter-info">
+      <h3>Self and Personality</h3>
+      <p>Chapter Two</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="chapter-card" href="chapters/chapter-3.html">
+    <span class="chapter-number" style="color: var(--ch3);">03</span>
+    <div class="chapter-info">
+      <h3>Meeting Life Challenges</h3>
+      <p>Chapter Three</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="chapter-card" href="chapters/chapter-4.html">
+    <span class="chapter-number" style="color: var(--ch4);">04</span>
+    <div class="chapter-info">
+      <h3>Psychological Disorders</h3>
+      <p>Chapter Four</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="chapter-card" href="chapters/chapter-5.html">
+    <span class="chapter-number" style="color: var(--ch5);">05</span>
+    <div class="chapter-info">
+      <h3>Therapeutic Approaches</h3>
+      <p>Chapter Five</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="chapter-card" href="chapters/chapter-6.html">
+    <span class="chapter-number" style="color: var(--ch6);">06</span>
+    <div class="chapter-info">
+      <h3>Attitude and Social Cognition</h3>
+      <p>Chapter Six</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <a class="chapter-card" href="chapters/chapter-7.html">
+    <span class="chapter-number" style="color: var(--ch7);">07</span>
+    <div class="chapter-info">
+      <h3>Social Influence and Group Processes</h3>
+      <p>Chapter Seven</p>
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+
+  <p class="empty-message" id="emptyMessage">No chapters found matching your search.</p>
+</div>
 .chapter-number {
   display: grid;
   place-items: center;
