@@ -1,177 +1,137 @@
-<!-- CHAPTER 7: SOCIAL INFLUENCE AND GROUP PROCESSES -->
-<div class="ncert-card" id="ch7" style="border-left-color: #06b6d4;">
-  <h2>👥 Chapter 7: Social Influence and Group Processes</h2>
-  
-  <div class="ncert-def">
-    <strong>NCERT Definition of a Group:</strong> An organised system of two or more individuals who interact and are interdependent, who have come together to achieve particular objectives, share common motives, have a set of role relationships among members, and have norms that regulate the behaviour of its members.
-  </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 7 • Social Influence and Group Processes | Mind Map</title>
+<script>
+  const savedTheme = localStorage.getItem("psychology-theme") || "light";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+</script>
+<style>
+:root {
+  --ch7: #06b6d4;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.back-home { display: inline-block; margin-top: .6rem; color: #818cf8; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.back-home:hover { text-decoration: underline; }
 
-  <h3>Detailed Characteristics of Groups</h3>
-  <ul>
-    <li><strong>A Social Unit:</strong> Comprises two or more individuals who perceive themselves as belonging to the group (shared identity / "we-feeling").</li>
-    <li><strong>Collection of Interdependent Individuals:</strong> The action of one member impacts and influences all other members.</li>
-    <li><strong>Common Motives and Goals:</strong> Members assemble and coordinate actions to fulfill joint objectives.</li>
-    <li><strong>Structured Role Relationships:</strong> Members hold assigned positions with reciprocal obligations and expectations.</li>
-    <li><strong>Accepted Group Norms:</strong> Unspoken or formal rules regulating what is acceptable and unacceptable conduct.</li>
-  </ul>
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid var(--ch7); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
 
-  <h3>Distinction Between Groups and Other Collectives</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Entity Type</th>
-        <th>Defining NCERT Distinction</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Crowd</strong></td>
-        <td>A chance collection of people at a place (e.g., watching a street fight). Lacks structure, interdependence, stable roles, and norms. Behaviour is often impulsive.</td>
-      </tr>
-      <tr>
-        <td><strong>Audience</strong></td>
-        <td>People gathered for a specific event (e.g., a music concert or sports match). Passive collective with minimal interaction among members.</td>
-      </tr>
-      <tr>
-        <td><strong>Mob</strong></td>
-        <td>A crowd that has turned emotional, aggressive, and destructive, sharing a focused, destructive target.</td>
-      </tr>
-      <tr>
-        <td><strong>Team</strong></td>
-        <td>A special group where members possess complementary skills and are committed to a common performance goal with mutual accountability.</td>
-      </tr>
-    </tbody>
-  </table>
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 25000px; padding: .4rem 1.1rem 1.3rem; }
 
-  <h3>Why Do People Join Groups? (Psychological & Social Needs)</h3>
-  <ul>
-    <li><span class="kw">Security</span>: Reduces individual vulnerability; "safety in numbers."</li>
-    <li><span class="kw">Status</span>: Membership in esteemed groups confers prestige and recognition.</li>
-    <li><span class="kw">Self-Esteem</span>: Enhances personal worth through group achievements.</li>
-    <li><span class="kw">Satisfaction of Affiliation Needs</span>: Fulfils human desire for belonging, love, and companionship.</li>
-    <li><span class="kw">Goal Achievement</span>: Accomplishing tasks impossible for a single person.</li>
-    <li><span class="kw">Information & Knowledge</span>: Group interactions provide validation of opinions and facts.</li>
-  </ul>
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
 
-  <h3>Conditions Facilitating Group Formation</h3>
-  <ul>
-    <li><strong>Proximity:</strong> Repeated interaction due to physical closeness fosters attraction and shared discovery.</li>
-    <li><strong>Similarity:</strong> Association with people sharing similar values, backgrounds, and attitudes validates beliefs.</li>
-    <li><strong>Common Motives and Goals:</strong> Shared objectives necessitate joint collaboration.</li>
-  </ul>
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>👥 Chapter 7: Social Influence and Group Processes</h1>
+  <p>Detailed NCERT Interactive Mind Map</p>
+  <a href="../index.html" class="back-home">← Back to Main Hub</a>
+</header>
 
-  <h3>Bruce Tuckman’s Stages of Group Formation</h3>
-  <ul>
-    <li><strong>1. Forming Stage:</strong> Members meet, experience uncertainty about purpose, structure, and leadership, and test ground rules.</li>
-    <li><strong>2. Storming Stage:</strong> Intragroup conflict emerges over who will control the group and leadership roles. Resistance to constraints.</li>
-    <li><strong>3. Norming Stage:</strong> Close relationships develop, camaraderie builds, and group identity/norms are established.</li>
-    <li><strong>4. Performing Stage:</strong> Structure is fully functional and accepted. Energy shifts from getting acquainted to executing tasks.</li>
-    <li><strong>5. Adjourning Stage:</strong> For temporary committees/task forces, the group wraps up activities and prepares to disband.</li>
-  </ul>
-
-  <!-- Quiz 1 -->
-  <div class="quiz-box">
-    <h4>🧠 NCERT Knowledge Check: Group Stages</h4>
-    <p style="margin:0; font-size:.9rem;">During which stage of group formation does intragroup conflict over leadership and control typically peak?</p>
-    <div class="quiz-options">
-      <div class="quiz-opt" onclick="checkQuiz(1, 'a', false)">A) Forming Stage</div>
-      <div class="quiz-opt" onclick="checkQuiz(1, 'b', true)">B) Storming Stage</div>
-      <div class="quiz-opt" onclick="checkQuiz(1, 'c', false)">C) Norming Stage</div>
+<div class="container" id="map">
+  <div class="chapter ch7 open" id="ch7">
+    <div class="chapter-header" onclick="toggleChapter(this)">
+      <span>Chapter 7 • Full NCERT Detailed Breakdown</span>
+      <span class="icon">▶</span>
     </div>
-    <div class="quiz-feedback" id="quizFeedback1"></div>
-  </div>
+    <div class="chapter-content">
+      
+      <!-- NODE 1 -->
+      <div class="node open">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 1. Nature and Types of Groups</div>
+        <div class="node-children">
+          <div class="def"><strong>Group</strong>: An organized system of two or more individuals who interact, share common goals, have interdependent roles, and perceive themselves as a distinct social unit.</div>
+          <div class="leaf"><span class="kw">Distinction from Crowd and Mob</span>: Crowds are temporary collections with no structure or shared goal.</div>
+          <div class="leaf"><strong>Types of Groups</strong>: Primary vs. Secondary, Formal vs. Informal, In-group vs. Out-group, and Reference groups.</div>
+        </div>
+      </div>
 
-  <h3>Four Key Components of Group Structure</h3>
-  <ul>
-    <li><span class="kw">Roles</span>: The socially defined expectations that individuals in a given situation are expected to fulfill (e.g., worker, leader, listener).</li>
-    <li><span class="kw">Norms</span>: Standards of behaviour established and enforced by group members. Norms dictate what is expected and acceptable.</li>
-    <li><span class="kw">Status</span>: The relative social position or rank given to members by others. Can be <em>ascribed</em> (by birth/seniority) or <em>achieved</em> (by merit/competence).</li>
-    <li><span class="kw">Cohesiveness</span>: The degree of mutual attraction, togetherness, and "we-feeling" among members. High cohesiveness creates strong commitment to remain in the group.</li>
-  </ul>
+      <!-- NODE 2 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 2. Group Formation and Structure</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Stages of Group Formation (Tuckman)</span>: Forming, Storming, Norming, Performing, and Adjourning.</div>
+          <div class="leaf"><strong>Key Group Structures</strong>: Roles, Norms, Status, and Cohesiveness.</div>
+          <div class="leaf"><span class="kw">Groupthink (Janis)</span>: Striving for unanimity and harmony in highly cohesive groups overrides realistic appraisal of alternative courses of action.</div>
+        </div>
+      </div>
 
-  <div class="ncert-def">
-    <strong>Groupthink (Irving Janis):</strong> An extreme psychological phenomenon in highly cohesive groups where the overwhelming desire for harmony and unanimity overrides critical evaluation of alternative courses of action. Members suppress doubts, leading to flawed, irrational decisions.
-  </div>
+      <!-- NODE 3 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 3. Influence of Group on Individual Behaviour</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Social Facilitation</span>: Performance improves on simple tasks and suffers on complex tasks in the presence of others due to physiological arousal.</div>
+          <div class="leaf"><span class="kw">Social Loafing</span>: Reduced individual effort on collective tasks where output is pooled and individual contributions cannot be tracked.</div>
+          <div class="leaf"><span class="kw">Group Polarisation</span>: Group discussion strengthens initial leanings to more extreme positions.</div>
+        </div>
+      </div>
 
-  <h3>Classification of Groups</h3>
-  <ul>
-    <li><strong>Primary vs. Secondary Groups:</strong> Primary groups (family, peer groups) involve face-to-face interaction, intimate bonds, and enduring relationships. Secondary groups (political parties, work organisations) are formal, impersonal, and goal-driven.</li>
-    <li><strong>Formal vs. Informal Groups:</strong> Formal groups have explicitly defined rules, structures, and roles. Informal groups emerge spontaneously based on personal affinity and friendship.</li>
-    <li><strong>Ingroup vs. Outgroup:</strong> Ingroup ("we") represents one's own group where members are viewed favorably. Outgroup ("they") represents other groups, often viewed with skepticism or negative stereotyping.</li>
-  </ul>
+      <!-- NODE 4 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 4. Social Influence: Conformity, Compliance, and Obedience</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Conformity</span>: Behaviour responding to group pressure (Asch's line experiment). Driven by normative and informational influence.</div>
+          <div class="leaf"><span class="kw">Compliance</span>: Acting on direct requests using techniques like foot-in-the-door, deadline, and door-in-the-face.</div>
+          <div class="leaf"><span class="kw">Obedience</span>: Following direct commands from an authority figure (Milgram's obedience experiment).</div>
+        </div>
+      </div>
 
-  <div class="ncert-exp">
-    <strong class="exp-title">Classic Study: Henri Tajfel’s Minimal Group Paradigm</strong>
-    Tajfel and colleagues divided schoolboys into arbitrary groups based on trivial criteria (such as coin tosses or preference for abstract painters). Despite no prior interaction or conflict, boys systematically awarded more points to members of their own ingroup. This proved that mere categorisation into "us" and "them" is sufficient to trigger ingroup bias and discrimination.
-  </div>
+      <!-- NODE 5 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 5. Intergroup Conflict & Resolution</div>
+        <div class="node-children">
+          <div class="leaf">Causes: Lack of communication, relative deprivation, and perceptual biases.</div>
+          <div class="leaf">Resolution: Superordinate goals, intergroup contact under equal status, and mediation.</div>
+        </div>
+      </div>
 
-  <h3>A. Social Facilitation (Norman Triplett & Floyd Allport)</h3>
-  <p>The tendency for individuals to perform better on simple or well-learned tasks in the presence of others (due to increased physiological arousal). However, on complex or unlearned tasks, arousal causes anxiety and impairs performance (social inhibition).</p>
-
-  <h3>B. Social Loafing (Bibb Latané)</h3>
-  <div class="ncert-def">
-    <strong>Social Loafing Definition:</strong> The reduction in individual effort when working on a collective task where outputs are pooled and individual contributions cannot be separately tracked (e.g., tug-of-war).
-  </div>
-  <ul>
-    <li><strong>Causes:</strong> Diffusion of responsibility, lack of evaluation, perception that others are slacking, and lack of coordination.</li>
-    <li><strong>Mitigation:</strong> Making individual contributions identifiable, increasing task importance, and boosting group cohesiveness.</li>
-  </ul>
-
-  <h3>C. Group Polarisation</h3>
-  <p>Groups make more extreme decisions (either riskier or more cautious) than individuals would make on their own after discussing an issue. Driven by persuasive arguments and social comparison/bandwagon effects.</p>
-
-  <h3>1. Conformity</h3>
-  <p>Behaving in accordance with group norms without direct requests. Driven by <em>Informational Influence</em> (desire to be correct in ambiguous situations, e.g., Sherif’s autokinetic effect) and <em>Normative Influence</em> (desire to be liked and avoid rejection, e.g., Asch’s line experiment).</p>
-
-  <div class="ncert-exp">
-    <strong class="exp-title">Classic Study: Solomon Asch’s Line Judgment Experiment</strong>
-    Participants matched a standard line to three comparison lines. Confederates deliberately gave wrong answers. <strong>Nearly 67% of participants conformed</strong> to the incorrect majority at least once, demonstrating the powerful pull of normative social pressure.
-  </div>
-
-  <h3>2. Compliance</h3>
-  <p>Acting in response to a direct request. Key techniques:</p>
-  <ul>
-    <li><span class="kw">Foot-in-the-Door</span>: Starting with a small request, followed by a larger target request.</li>
-    <li><span class="kw">Deadline Technique</span>: Creating artificial urgency ("Offer expires today!").</li>
-    <li><span class="kw">Door-in-the-Face</span>: Starting with an extreme request sure to be rejected, followed by a modest target request.</li>
-  </ul>
-
-  <h3>3. Obedience</h3>
-  <p>Complying with direct orders from an authority figure.</p>
-  <div class="ncert-exp">
-    <strong class="exp-title">Classic Study: Stanley Milgram’s Obedience Experiment</strong>
-    Participants ("teachers") were ordered to administer severe electrical shocks to a "learner" for mistakes. Despite cries of agony, <strong>65% of participants obeyed completely up to 450 volts</strong> when instructed by a legitimate authority figure in a lab coat.
-  </div>
-
-  <!-- Quiz 2 -->
-  <div class="quiz-box">
-    <h4>🧠 NCERT Knowledge Check: Obedience & Conformity</h4>
-    <p style="margin:0; font-size:.9rem;">What percentage of participants obeyed authority all the way to 450 volts in Stanley Milgram’s classic experiment?</p>
-    <div class="quiz-options">
-      <div class="quiz-opt" onclick="checkQuiz(2, 'a', false)">A) 35%</div>
-      <div class="quiz-opt" onclick="checkQuiz(2, 'b', true)">B) 65%</div>
-      <div class="quiz-opt" onclick="checkQuiz(2, 'c', false)">C) 90%</div>
     </div>
-    <div class="quiz-feedback" id="quizFeedback2"></div>
   </div>
-
-  <div class="ncert-exp">
-    <strong class="exp-title">Classic Study: Sherif’s Robbers Cave Experiment</strong>
-    Divided boys into "Eagles" and "Rattlers". Phase 1: Ingroup bonding. Phase 2: Hostile competition (name-calling, raids). Phase 3: Conflict reduction achieved <strong>only through Superordinate Goals</strong> (cooperative tasks like fixing a water supply) that required joint effort.
-  </div>
-
-  <h3>Causes of Intergroup Conflict</h3>
-  <ul>
-    <li>Lack of communication, relative deprivation, belief in cultural/group superiority, historical grievances, and biased outgroup perceptions.</li>
-  </ul>
-
-  <h3>NCERT Conflict Resolution Strategies</h3>
-  <ul>
-    <li><strong>Superordinate Goals:</strong> Overarching goals requiring mutual cooperation.</li>
-    <li><strong>Altering Perceptions:</strong> Dismantling stereotypes via education and empathy.</li>
-    <li><strong>Increasing Intergroup Contact:</strong> Interaction under equal status and cooperative conditions.</li>
-    <li><strong>Redrawing Boundaries:</strong> Expanding identity from "us vs them" to a unified inclusive group.</li>
-    <li><strong>Negotiations:</strong> Direct dialogue and integrative bargaining.</li>
-    <li><strong>Structural Solutions:</strong> Fair resource distribution based on Equality, Need, and Equity.</li>
-  </ul>
 </div>
+
+<div class="footer">
+  Chapter 7 Portfolio • CBSE Class 12 Psychology
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
