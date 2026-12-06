@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 • Self and Personality | Mind Map</title>
+<style>
+:root {
+  --ch2: #7c3aed;
+  --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+  --border: #e2e8f0; --shadow: 0 4px 14px rgba(0,0,0,.07);
+  --header-bg: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  --node-bg: #f1f5f9; --node-hover: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+  --border: #334155; --shadow: 0 4px 14px rgba(0,0,0,.3);
+  --header-bg: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+  --node-bg: #273548; --node-hover: #334155;
+}
+* { box-sizing: border-box; transition: background-color .2s, color .2s; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+header { background: var(--header-bg); color: white; padding: 1.6rem 1.2rem 1rem; text-align: center; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+header h1 { margin: 0 0 .25rem; font-size: 1.55rem; }
+header p { margin: 0; opacity: .92; font-size: .92rem; }
+.back-home { display: inline-block; margin-top: .6rem; color: #818cf8; text-decoration: none; font-weight: 600; font-size: .88rem; }
+.back-home:hover { text-decoration: underline; }
 
+.container { max-width: 1150px; margin: 0 auto; padding: 1.4rem 1rem 3.5rem; }
+.chapter { background: var(--card); border-radius: 14px; margin-bottom: 1.15rem; box-shadow: var(--shadow); overflow: hidden; border-left: 6px solid var(--ch2); }
+.chapter-header { padding: .95rem 1.15rem; font-weight: 700; font-size: 1.12rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; background: var(--card); }
+.chapter-header:hover { background: var(--node-bg); }
+.chapter-header .icon { transition: transform .3s ease; }
+.chapter.open .chapter-header .icon { transform: rotate(90deg); }
+
+.chapter-content { max-height: 0; overflow: hidden; padding: 0 1.1rem; transition: max-height .35s ease, padding .35s ease; }
+.chapter.open .chapter-content { max-height: 15000px; padding: .4rem 1.1rem 1.3rem; }
+
+.node { margin: .35rem 0 .35rem 1.1rem; }
+.node-title { cursor: pointer; font-weight: 600; padding: .32rem .55rem; border-radius: 6px; display: inline-flex; align-items: center; gap: .35rem; background: var(--node-bg); font-size: .96rem; color: var(--text); }
+.node-title:hover { background: var(--node-hover); }
+.node-children { max-height: 0; overflow: hidden; margin-left: 1.35rem; padding-left: .55rem; border-left: 2px solid var(--border); transition: max-height .3s ease; }
+.node.open > .node-children { max-height: 8000px; }
+.node.open > .node-title .arrow { transform: rotate(90deg); }
+.arrow { transition: transform .2s ease; font-size: .72rem; }
+
+.leaf { margin: .22rem 0 .22rem 1.4rem; padding: .15rem 0; color: var(--text); opacity: 0.9; font-size: .9rem; }
+.kw { background: #fef3c7; color: #78350f; padding: 0 .22rem; border-radius: 3px; font-weight: 600; }
+[data-theme="dark"] .kw { background: #78350f; color: #fef3c7; }
+.def { background: #f0fdf4; color: #14532d; padding: .35rem .6rem; border-radius: 6px; margin: .3rem 0; border-left: 3px solid #86efac; font-size: .9rem; }
+[data-theme="dark"] .def { background: #064e3b; color: #ecfdf5; border-left-color: #059669; }
+.point { margin-left: 1.6rem; font-size: .89rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .84rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Chapter 2: Self and Personality</h1>
+  <p>Detailed NCERT Interactive Mind Map</p>
+  <a href="index.html" class="back-home">← Back to Main Hub</a>
+</header>
+
+<div class="container" id="map">
+  <div class="chapter ch2 open" id="ch2">
+    <div class="chapter-header" onclick="toggleChapter(this)">
+      <span>Chapter 2 • Full NCERT Detailed Breakdown</span>
+      <span class="icon">▶</span>
+    </div>
+    <div class="chapter-content">
+      
+      <!-- NODE 1 -->
+      <div class="node open">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 1. Concept of Self</div>
+        <div class="node-children">
+          <div class="def"><strong>Self</strong>: The totality of an individual’s conscious experiences, ideas, thoughts, and feelings with regard to herself or himself.</div>
+          <div class="leaf"><span class="kw">Personal Identity</span>: Attributes that make a person unique and distinguish them from others (name, specific qualities, beliefs).</div>
+          <div class="leaf"><span class="kw">Social Identity</span>: Aspects of self that link an individual to social groups, nationality, religion, or caste.</div>
+          <div class="leaf">Self as a subject (knower and actor) vs. Self as an object (that which is observed and known).</div>
+        </div>
+      </div>
+
+      <!-- NODE 2 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 2. Cognitive and Behavioural Aspects of Self</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Self-Concept</span>: The way we perceive ourselves and the evaluations we hold about our personal competencies and attributes.</div>
+          <div class="leaf"><span class="kw">Self-Esteem</span>: The value judgment a person makes about their own self-worth. High self-esteem correlates with confidence and resilience.</div>
+          <div class="leaf"><span class="kw">Self-Efficacy (Albert Bandura)</span>: An individual’s subjective belief in their own capability to execute behaviours required to produce specific performance attainments.</div>
+          <div class="leaf"><span class="kw">Self-Regulation</span>: The ability to monitor, direct, and control one’s own behaviour, emotions, and thoughts in alignment with long-term goals and situational demands. Includes self-observation, self-evaluation, and self-reinforcement.</div>
+        </div>
+      </div>
+
+      <!-- NODE 3 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 3. Culture and Self</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Western / Individualistic View</span>: Self has clear, fixed boundaries; viewed as independent, autonomous, and driven by personal achievement.</div>
+          <div class="leaf"><span class="kw">Indian / Collectivistic View</span>: Self has flexible, fluid boundaries; viewed as interdependent, deeply connected with family, community, and social relationships (relational self).</div>
+        </div>
+      </div>
+
+      <!-- NODE 4 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 4. Concept of Personality & Major Approaches</div>
+        <div class="node-children">
+          <div class="def"><strong>Personality</strong>: Refers to our characteristic, relatively stable ways of responding to individuals and situations over time. Derived from Latin "persona" (mask).</div>
+          
+            <!-- Type Approach -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Type Approaches</div>
+              <div class="node-children">
+                <div class="leaf"><span class="kw">Hippocrates</span>: Four types based on humours (Sanguine, Phlegmatic, Melancholic, Choleric).</div>
+                <div class="leaf"><span class="kw">Ayurvedic (Charaka Samhita)</span>: Tridosha model (Vata, Pitta, Kapha).</div>
+                <div class="leaf"><span class="kw">Sheldon’s Somatotypes</span>: Endomorph (plump/sociable), Mesomorph (muscular/assertive), Ectomorph (thin/restrained).</div>
+                <div class="leaf"><span class="kw">Carl Jung</span>: Introverts vs Extraverts.</div>
+                <div class="leaf"><span class="kw">Friedman & Rosenman</span>: Type A (competitive, impatient, hostile) vs Type B (relaxed, patient).</div>
+              </div>
+            </div>
+
+            <!-- Trait Approach -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Trait Approaches</div>
+              <div class="node-children">
+                <div class="leaf"><span class="kw">Allport’s Trait Theory</span>: Cardinal traits (dominant, rare), Central traits (general characteristics), Secondary traits (situational).</div>
+                <div class="leaf"><span class="kw">Cattell’s 16 PF</span>: 16 source traits measured via the 16 Personality Factor Questionnaire.</div>
+                <div class="leaf"><span class="kw">Eysenck’s Theory</span>: Three dimensions – Extraversion vs Introversion, Neuroticism vs Emotional Stability, and Psychoticism vs Sociability.</div>
+                <div class="leaf"><span class="kw">Five-Factor Model (Big Five / OCEAN)</span>: Openness to experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.</div>
+              </div>
+            </div>
+
+            <!-- Psychodynamic Approach -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Psychodynamic Approach (Sigmund Freud)</div>
+              <div class="node-children">
+                <div class="leaf">Levels of Consciousness: Conscious, Preconscious, Unconscious.</div>
+                <div class="leaf">Structure of Personality: <span class="kw">Id</span> (pleasure principle), <span class="kw">Ego</span> (reality principle), <span class="kw">Superego</span> (morality principle).</div>
+                <div class="leaf">Psychosexual Stages: Oral, Anal, Phallic, Latency, Genital. Fixation leads to personality peculiarities.</div>
+                <div class="leaf"><span class="kw">Defence Mechanisms</span>: Unconscious strategies to reduce anxiety (Repression, Projection, Denial, Rationalisation, Reaction Formation, Sublimation).</div>
+              </div>
+            </div>
+
+            <!-- Humanistic Approach -->
+            <div class="node">
+              <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> Humanistic-Existential Approach</div>
+              <div class="node-children">
+                <div class="leaf"><span class="kw">Carl Rogers</span>: Emphasis on self-concept, ideal self, congruence, and unconditional positive regard leading to the "fully functioning person".</div>
+                <div class="leaf"><span class="kw">Abraham Maslow</span>: Hierarchy of Needs culminating in self-actualisation.</div>
+              </div>
+            </div>
+
+        </div>
+      </div>
+
+      <!-- NODE 5 -->
+      <div class="node">
+        <div class="node-title" onclick="toggleNode(this)"><span class="arrow">▶</span> 5. Assessment of Personality</div>
+        <div class="node-children">
+          <div class="leaf"><span class="kw">Self-Report Measures</span>: Structured questionnaires like MMPI, 16PF, and EPQ. Prone to social desirability bias.</div>
+          <div class="leaf"><span class="kw">Projective Techniques</span>: Ambiguous stimuli where individuals project unconscious motives (Rorschach Inkblot Test, Thematic Apperception Test - TAT, Sentence Completion Test).</div>
+          <div class="leaf"><span class="kw">Behavioural Analysis & Observation</span>: Direct observation, situational tests, and interviews.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Chapter 2 Portfolio • CBSE Class 12 Psychology
+</div>
+
+<script>
+function toggleChapter(header) { header.parentElement.classList.toggle('open'); }
+function toggleNode(title) { title.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
